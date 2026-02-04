@@ -1,0 +1,15 @@
+resources:
+  - ../../base
+
+namespace: dev
+
+patches:
+  - path: replicas.yaml
+
+configMapGenerator:
+  - name: html-config
+    env: config.properties
+
+labels:
+  - pairs:
+      app.kubernetes.io/env: dev
